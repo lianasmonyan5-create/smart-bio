@@ -1,1 +1,469 @@
-pbpaste > index.html
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Bio Link — Անալիտիկա քո Instagram-ի համար</title>
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #14141c;
+      --border: #262636;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --ig-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --accent: #e1306c;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      background: var(--ig-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--ig-grad);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0e0e14;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--ig-grad);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      background: rgba(220, 38, 38, 0.15);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      color: #fca5a5;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .copy-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .copy-input {
+      font-size: 13px;
+      color: #38bdf8;
+      background: #09090d;
+    }
+
+    .copy-btn {
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1f1f2e;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .token-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-tile {
+      background: #0e0e14;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 16px 0 10px;
+      color: #e5e7eb;
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: #0e0e14;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .pill {
+      background: #1f1f2e;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill.repeat {
+      background: rgba(225, 48, 108, 0.2);
+      color: #f472b6;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Smart Bio Link</div>
+      <div class="subtitle">Տես՝ ով, որտեղից և ինչ հեռախոսով է սեղմում քո Bio-ի հղման վրա</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabCreate" onclick="switchTab('create')">Ստեղծել հղում</button>
+      <button class="tab-btn" id="tabStats" onclick="switchTab('stats')">Վիճակագրություն</button>
+    </div>
+
+    <!-- CREATE SECTION -->
+    <div id="createSection" class="card">
+      <div class="form-group">
+        <label>Քո հղման անունը (լատինատառ, առանց բացատի)</label>
+        <input type="text" id="slugInput" placeholder="օրինակ՝ ani_official" />
+      </div>
+
+      <div class="form-group">
+        <label>Ու՞ր ուղղորդի սեղմելուց հետո (Telegram, TikTok, Instagram և այլն)</label>
+        <input type="url" id="targetInput" placeholder="https://t.me/քո_անունը" />
+      </div>
+
+      <button class="primary-btn" id="createBtn" onclick="createLink()">Ստեղծել Smart հղում</button>
+      <div class="error-msg" id="createError"></div>
+
+      <div class="result-box" id="createResult">
+        <label>1. Տեղադրիր այս հղումը քո Instagram Bio-ում.</label>
+        <div class="copy-row">
+          <input type="text" class="copy-input" id="generatedUrl" readonly />
+          <button class="copy-btn" onclick="copyText('generatedUrl', this)">Պատճենել</button>
+        </div>
+
+        <label>2. Պահպանիր քո գաղտնի կոդը (վիճակագրությունը տեսնելու համար).</label>
+        <div>
+          <span class="token-badge" id="generatedToken"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS SECTION -->
+    <div id="statsSection" class="card hidden">
+      <div class="form-group">
+        <label>Քո հղման անունը (Slug)</label>
+        <input type="text" id="statsSlug" placeholder="օրինակ՝ ani_official" />
+      </div>
+
+      <div class="form-group">
+        <label>Գաղտնի կոդը (Token)</label>
+        <input type="text" id="statsToken" placeholder="օրինակ՝ a1b2c3d4" />
+      </div>
+
+      <button class="primary-btn" id="statsBtn" onclick="loadStats()">Տեսնել վիճակագրությունը</button>
+      <div class="error-msg" id="statsError"></div>
+
+      <div class="result-box" id="statsResult">
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="stat-num" id="totalClicks">0</div>
+            <div class="stat-label">Ընդհանուր սեղմումներ</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num" id="uniqueCount">0</div>
+            <div class="stat-label">Եզակի այցելուներ</div>
+          </div>
+        </div>
+
+        <div class="section-title">Սարքեր (Հեռախոս / Համակարգիչ)</div>
+        <div id="devicesList"></div>
+
+        <div class="section-title">Քաղաքներ և Երկրներ</div>
+        <div id="locationsList"></div>
+
+        <div class="section-title">Վերջին այցելությունները</div>
+        <div id="logsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://smart-bio-api.lianasmonyan5-1f8.workers.dev";
+
+    function switchTab(tab) {
+      const isCreate = tab === "create";
+      document.getElementById("tabCreate").classList.toggle("active", isCreate);
+      document.getElementById("tabStats").classList.toggle("active", !isCreate);
+      document.getElementById("createSection").classList.toggle("hidden", !isCreate);
+      document.getElementById("statsSection").classList.toggle("hidden", isCreate);
+    }
+
+    function showError(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function hideError(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    async function createLink() {
+      hideError("createError");
+      const slug = document.getElementById("slugInput").value.trim();
+      const targetUrl = document.getElementById("targetInput").value.trim();
+
+      if (!slug || !targetUrl) {
+        return showError("createError", "Լրացրու երկու դաշտերն էլ։");
+      }
+
+      const btn = document.getElementById("createBtn");
+      btn.disabled = true;
+      btn.textContent = "Ստեղծվում է...";
+
+      try {
+        const res = await fetch(`${API_BASE}/api/create`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ slug, targetUrl })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showError("createError", data.error || "Սխալ տեղի ունեցավ");
+        } else {
+          document.getElementById("generatedUrl").value = data.shortUrl;
+          document.getElementById("generatedToken").textContent = data.adminToken;
+          document.getElementById("createResult").style.display = "block";
+
+          // Ավտոմատ լրացնում ենք նաև Stats դաշտերում՝ հարմարության համար
+          document.getElementById("statsSlug").value = data.slug;
+          document.getElementById("statsToken").value = data.adminToken;
+        }
+      } catch (err) {
+        showError("createError", "Չհաջողվեց կապվել սերվերի հետ։ Ստուգիր ինտերնետը կամ Worker-ը։");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ստեղծել Smart հղում";
+      }
+    }
+
+    async function loadStats() {
+      hideError("statsError");
+      const slug = document.getElementById("statsSlug").value.trim().toLowerCase();
+      const token = document.getElementById("statsToken").value.trim();
+
+      if (!slug || !token) {
+        return showError("statsError", "Մուտքագրիր անունը և գաղտնի կոդը։");
+      }
+
+      const btn = document.getElementById("statsBtn");
+      btn.disabled = true;
+      btn.textContent = "Բեռնվում է...";
+
+      try {
+        const res = await fetch(`${API_BASE}/api/stats?slug=${encodeURIComponent(slug)}&token=${encodeURIComponent(token)}`);
+        const data = await res.json();
+
+        if (!res.ok) {
+          showError("statsError", data.error || "Տվյալները չգտնվեցին");
+        } else {
+          document.getElementById("totalClicks").textContent = data.totalClicks;
+          document.getElementById("uniqueCount").textContent = data.uniqueCount;
+
+          // Devices
+          const devEl = document.getElementById("devicesList");
+          devEl.innerHTML = Object.entries(data.devices)
+            .filter(([, count]) => count > 0)
+            .map(([dev, count]) => `<div class="list-row"><span>${dev}</span><span class="pill">${count}</span></div>`)
+            .join("") || `<div class="list-row"><span>Դեռ տվյալներ չկան</span></div>`;
+
+          // Locations
+          const locEl = document.getElementById("locationsList");
+          const cities = Object.entries(data.cities || {});
+          locEl.innerHTML = cities.length
+            ? cities.map(([city, count]) => `<div class="list-row"><span>${city}</span><span class="pill">${count}</span></div>`).join("")
+            : `<div class="list-row"><span>Դեռ տվյալներ չկան</span></div>`;
+
+          // Recent logs
+          const logsEl = document.getElementById("logsList");
+          logsEl.innerHTML = (data.recentLogs || []).length
+            ? data.recentLogs.map(log => {
+                const date = new Date(log.time).toLocaleString("hy-AM", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+                const badge = log.isRepeat ? `<span class="pill repeat">Վերադարձած</span>` : `<span class="pill">Նոր</span>`;
+                return `<div class="list-row">
+                  <span>${log.city}, ${log.country} • <b>${log.device}</b><br><small style="color:#9ca3af">${date}</small></span>
+                  ${badge}
+                </div>`;
+              }).join("")
+            : `<div class="list-row"><span>Դեռ այցելություններ չկան</span></div>`;
+
+          document.getElementById("statsResult").style.display = "block";
+        }
+      } catch (err) {
+        showError("statsError", "Սերվերի հետ կապի խնդիր։");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Տեսնել վիճակագրությունը";
+      }
+    }
+
+    function copyText(inputId, btn) {
+      const input = document.getElementById(inputId);
+      navigator.clipboard.writeText(input.value);
+      const old = btn.textContent;
+      btn.textContent = "Պատճենվեց ✓";
+      setTimeout(() => (btn.textContent = old), 1500);
+    }
+  </script>
+</body>
+</html>
