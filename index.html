@@ -192,7 +192,6 @@
       margin-top: 4px;
     }
 
-    /* Stats Grid */
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -268,7 +267,6 @@
       <button class="tab-btn" id="tabStats" onclick="switchTab('stats')">Վիճակագրություն</button>
     </div>
 
-    <!-- CREATE SECTION -->
     <div id="createSection" class="card">
       <div class="form-group">
         <label>Քո հղման անունը (լատինատառ, առանց բացատի)</label>
@@ -297,7 +295,6 @@
       </div>
     </div>
 
-    <!-- STATS SECTION -->
     <div id="statsSection" class="card hidden">
       <div class="form-group">
         <label>Քո հղման անունը (Slug)</label>
@@ -385,7 +382,6 @@
           document.getElementById("generatedToken").textContent = data.adminToken;
           document.getElementById("createResult").style.display = "block";
 
-          // Ավտոմատ լրացնում ենք նաև Stats դաշտերում՝ հարմարության համար
           document.getElementById("statsSlug").value = data.slug;
           document.getElementById("statsToken").value = data.adminToken;
         }
@@ -420,21 +416,18 @@
           document.getElementById("totalClicks").textContent = data.totalClicks;
           document.getElementById("uniqueCount").textContent = data.uniqueCount;
 
-          // Devices
           const devEl = document.getElementById("devicesList");
           devEl.innerHTML = Object.entries(data.devices)
             .filter(([, count]) => count > 0)
             .map(([dev, count]) => `<div class="list-row"><span>${dev}</span><span class="pill">${count}</span></div>`)
             .join("") || `<div class="list-row"><span>Դեռ տվյալներ չկան</span></div>`;
 
-          // Locations
           const locEl = document.getElementById("locationsList");
           const cities = Object.entries(data.cities || {});
           locEl.innerHTML = cities.length
             ? cities.map(([city, count]) => `<div class="list-row"><span>${city}</span><span class="pill">${count}</span></div>`).join("")
             : `<div class="list-row"><span>Դեռ տվյալներ չկան</span></div>`;
 
-          // Recent logs
           const logsEl = document.getElementById("logsList");
           logsEl.innerHTML = (data.recentLogs || []).length
             ? data.recentLogs.map(log => {
