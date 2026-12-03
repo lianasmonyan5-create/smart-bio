@@ -267,6 +267,7 @@
       <button class="tab-btn" id="tabStats" onclick="switchTab('stats')">Վիճակագրություն</button>
     </div>
 
+    <!-- CREATE SECTION -->
     <div id="createSection" class="card">
       <div class="form-group">
         <label>Քո հղման անունը (լատինատառ, առանց բացատի)</label>
@@ -295,6 +296,7 @@
       </div>
     </div>
 
+    <!-- STATS SECTION -->
     <div id="statsSection" class="card hidden">
       <div class="form-group">
         <label>Քո հղման անունը (Slug)</label>
@@ -433,8 +435,9 @@
             ? data.recentLogs.map(log => {
                 const date = new Date(log.time).toLocaleString("hy-AM", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
                 const badge = log.isRepeat ? `<span class="pill repeat">Վերադարձած</span>` : `<span class="pill">Նոր</span>`;
+                const igTag = log.igHandle ? `<div style="color:#f472b6;font-weight:700;margin-bottom:2px;">👤 ${log.igHandle}</div>` : "";
                 return `<div class="list-row">
-                  <span>${log.city}, ${log.country} • <b>${log.device}</b><br><small style="color:#9ca3af">${date}</small></span>
+                  <span>${igTag}${log.city}, ${log.country} • <b>${log.device}</b><br><small style="color:#9ca3af">${date}</small></span>
                   ${badge}
                 </div>`;
               }).join("")
